@@ -1,0 +1,31 @@
+{% extends "email/_base.html" %}{% from "email/_macros.html" import sev_badge, kev_badge, kv %}
+{% block body %}
+<div style="margin-bottom:8px;">{% if cve.severity or not cve.kev_flag %}{{ sev_badge(cve.severity) }} {% endif %}{% if cve.kev_flag %}{{ kev_badge() }}{% endif %}</div>
+<h1 style="margin:0 0 4px;font-size:20px;font-family:ui-monospace,Menlo,Consolas,monospace;">{{ cve.cve_id }}</h1>
+<div style="margin:0 0 16px;font-size:14px;color:#3f3f46;">{{ cve.vendor or "Unknown vendor" }}{% if cve.product %} &middot; {{ cve.product }}{% endif %}{% if cve.affected_count and cve.affected_count > 1 %} <span style="color:#71717a;">(+{{ cve.affected_count - 1 }} more)</span>{% endif %}</div>
+{% if changes %}
+<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:0 0 16px;border:1px solid #e4e4e7;border-radius:4px;border-collapse:separate;font-size:13px;">
+<tr><td colspan="3" style="padding:8px 12px;background:#f4f4f5;font-weight:600;color:#18181b;">Changed since the last alert</td></tr>
+{% for c in changes %}<tr>
+<td style="padding:6px 12px;color:#71717a;width:140px;">{{ c.field }}</td>
+<td style="padding:6px 12px;color:#71717a;text-decoration:line-through;">{{ c.before }}</td>
+<td style="padding:6px 12px;color:#18181b;font-weight:600;">{{ c.after }}</td>
+</tr>{% endfor %}
+</table>
+{% endif %}
+<p style="margin:0 0 16px;font-size:13px;line-height:1.55;color:#27272a;">{{ cve.description or "No description available." }}</p>
+{{ kv([
+  ("CVSS", cve.cvss_score),
+  ("Vector", cve.cvss_vector),
+  ("Published", (cve.published_date or "")[:10]),
+  ("Sources", (cve.sources or [cve.source])|select|join(", ")),
+  ("Matched rule", rule_name),
+]) }}
+{% if cve.cvss_scores %}
+<div style="margin-top:12px;font-size:12px;color:#71717a;">Scores by provider:
+{% for provider, s in cve.cvss_scores.items() if s is mapping %}<span style="display:inline-block;margin:4px 6px 0 0;padding:2px 6px;border:1px solid #e4e4e7;border-radius:4px;color:#3f3f46;">{{ provider }} {{ s.score }} <span style="color:#a1a1aa;">v{{ s.version }}</span></span>{% endfor %}
+</div>
+{% endif %}
+{% if link %}<p style="margin:20px 0 0;"><a href="{{ link }}" style="display:inline-block;padding:8px 14px;background:#18181b;color:#ffffff;text-decoration:none;border-radius:4px;font-size:13px;">Open in AbuseSuite</a>
+<a href="https://nvd.nist.gov/vuln/detail/{{ cve.cve_id }}" style="margin-left:12px;font-size:13px;color:#3f3f46;">NVD</a></p>{% endif %}
+{% endblock %}

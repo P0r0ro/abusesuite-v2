@@ -1,0 +1,11 @@
+target-version = "py312"
+line-length = 120
+extend-exclude = ["migrations/versions"]
+
+[lint]
+# Correctness only for now; style rules can be tightened gradually.
+select = ["F", "E9", "B006", "B008", "S307", "S506"]
+ignore = ["B008"]   # FastAPI Depends() defaults
+
+[lint.per-file-ignores]
+"tests/*" = ["S"]

@@ -1,0 +1,6 @@
+{% extends "email/_base.html" %}
+{% block body %}
+<h1 style="margin:0 0 12px;font-size:18px;">{{ heading }}</h1>
+{% for p in paragraphs %}<p style="margin:0 0 10px;font-size:13px;line-height:1.55;color:#27272a;white-space:pre-wrap;">{{ p }}</p>{% endfor %}
+{% if rows %}{% from "email/_macros.html" import kv %}{{ kv(rows) }}{% endif %}
+{% endblock %}

@@ -1,0 +1,16 @@
+# Monthly, grouped dependency updates (one PR per ecosystem) to keep noise low.
+# Each update PR runs the full CI before it can be merged.
+version: 2
+updates:
+  - package-ecosystem: pip
+    directory: /services/api
+    schedule: { interval: monthly }
+    groups: { python: { patterns: ["*"] } }
+  - package-ecosystem: npm
+    directory: /apps/web
+    schedule: { interval: monthly }
+    groups: { web: { patterns: ["*"] } }
+  - package-ecosystem: github-actions
+    directory: /
+    schedule: { interval: monthly }
+    groups: { actions: { patterns: ["*"] } }

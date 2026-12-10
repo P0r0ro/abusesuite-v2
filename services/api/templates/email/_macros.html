@@ -1,0 +1,46 @@
+{% set SEV = {"CRITICAL": ("#b91c1c", "#fef2f2"), "HIGH": ("#c2410c", "#fff7ed"), "MEDIUM": ("#a16207", "#fefce8"), "LOW": ("#1d4ed8", "#eff6ff")} %}
+{% macro sev_badge(sev) -%}
+{%- set c = SEV.get((sev or "")|upper, ("#52525b", "#f4f4f5")) -%}
+<span style="display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.04em;color:{{ c[0] }};background:{{ c[1] }};border:1px solid {{ c[0] }}33;">{{ (sev or "UNKNOWN")|upper }}</span>
+{%- endmacro %}
+{% macro kev_badge() -%}
+<span style="display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.04em;color:#ffffff;background:#b91c1c;">KNOWN EXPLOITED</span>
+{%- endmacro %}
+{% macro kv(rows) -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;border-collapse:collapse;">
+{% for k, v in rows if v not in (None, "") %}
+  <tr><td style="padding:6px 0;width:140px;color:#71717a;vertical-align:top;border-bottom:1px solid #f4f4f5;">{{ k }}</td>
+      <td style="padding:6px 0;vertical-align:top;border-bottom:1px solid #f4f4f5;">{{ v }}</td></tr>
+{% endfor %}
+</table>
+{%- endmacro %}
+{% macro cve_table(cves, show_rule=false, show_changes=false) -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:12px;border-collapse:collapse;">
+  <tr style="color:#71717a;text-align:left;">
+    <th style="padding:6px 8px 6px 0;border-bottom:1px solid #e4e4e7;font-weight:500;">CVE</th>
+    <th style="padding:6px 8px;border-bottom:1px solid #e4e4e7;font-weight:500;">Vendor / product</th>{% if show_rule %}
+    <th style="padding:6px 8px;border-bottom:1px solid #e4e4e7;font-weight:500;">{{ "Rule / changes" if show_changes else "Rule" }}</th>{% endif %}
+    <th style="padding:6px 8px;border-bottom:1px solid #e4e4e7;font-weight:500;">Severity</th>
+    <th style="padding:6px 0 6px 8px;border-bottom:1px solid #e4e4e7;font-weight:500;text-align:right;">CVSS</th>
+  </tr>
+{% for c in cves %}
+  <tr>
+    <td style="padding:6px 8px 6px 0;border-bottom:1px solid #f4f4f5;font-family:ui-monospace,Menlo,Consolas,monospace;white-space:nowrap;">{% if c.link %}<a href="{{ c.link }}" style="color:#18181b;">{{ c.cve_id }}</a>{% else %}{{ c.cve_id }}{% endif %}{% if c.kev_flag %} <span style="color:#b91c1c;font-weight:600;">KEV</span>{% endif %}</td>
+    <td style="padding:6px 8px;border-bottom:1px solid #f4f4f5;">{{ c.vendor or "—" }}{% if c.product %} &middot; {{ c.product }}{% endif %}</td>{% if show_rule %}
+    <td style="padding:6px 8px;border-bottom:1px solid #f4f4f5;">{{ c.rule or "—" }}{% if show_changes and c.changes %}<div style="color:#71717a;">{{ c.changes }}</div>{% endif %}</td>{% endif %}
+    <td style="padding:6px 8px;border-bottom:1px solid #f4f4f5;">{{ sev_badge(c.severity) }}</td>
+    <td style="padding:6px 0 6px 8px;border-bottom:1px solid #f4f4f5;text-align:right;font-variant-numeric:tabular-nums;">{{ c.cvss_score if c.cvss_score is not none else "—" }}</td>
+  </tr>
+{% endfor %}
+</table>
+{%- endmacro %}
+{% macro stats(items) -%}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;"><tr>
+{% for label, value, tone in items %}
+  <td style="padding:10px 12px;border:1px solid #e4e4e7;width:{{ (100 / (items|length))|round|int }}%;">
+    <div style="font-size:11px;color:#71717a;">{{ label }}</div>
+    <div style="font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;color:{{ {"bad": "#b91c1c", "warn": "#c2410c", "good": "#15803d"}.get(tone, "#18181b") }};">{{ value }}</div>
+  </td>
+{% endfor %}
+</tr></table>
+{%- endmacro %}

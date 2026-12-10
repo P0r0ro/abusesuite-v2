@@ -1,0 +1,16 @@
+{% extends "email/_base.html" %}{% from "email/_macros.html" import stats %}
+{% block body %}
+<h1 style="margin:0 0 16px;font-size:18px;">Daily health report</h1>
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="font-size:13px;border-collapse:collapse;margin-bottom:20px;">
+{% for name, status in (report.components_status or {}).items() if status is string %}
+  {% set ok = status.startswith("ok") %}
+  <tr><td style="padding:6px 0;border-bottom:1px solid #f4f4f5;">{{ name|replace("_", " ")|capitalize }}</td>
+      <td style="padding:6px 0;border-bottom:1px solid #f4f4f5;text-align:right;color:{{ "#15803d" if ok else "#b91c1c" }};font-weight:500;">{{ status }}</td></tr>
+{% endfor %}
+</table>
+{{ stats([("Alerts today", report.new_cves_alerted or 0, ""), ("Failed", report.alerts_failed_today or 0, "bad" if report.alerts_failed_today else ""), ("CVEs in DB", "{:,}".format(report.total_cves_in_db or 0), ""), ("Active rules", report.active_filters or 0, "")]) }}
+{% if report.errors %}
+<h2 style="margin:24px 0 8px;font-size:14px;color:#b91c1c;">Errors</h2>
+<ul style="margin:0;padding-left:18px;font-size:12px;color:#3f3f46;">{% for e in report.errors[:20] %}<li style="margin:2px 0;">{{ e }}</li>{% endfor %}</ul>
+{% endif %}
+{% endblock %}

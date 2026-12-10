@@ -1,0 +1,9 @@
+{% extends "email/_base.html" %}{% from "email/_macros.html" import stats, cve_table %}
+{% block body %}{% set matched_new = matched_new|default(cves|default([])|length) %}{% set matched_updated = matched_updated|default(0) %}{% set updated = updated|default([]) %}
+<h1 style="margin:0 0 4px;font-size:18px;">Scan summary</h1>
+<p style="margin:0 0 16px;font-size:13px;color:#52525b;">{{ status_text }}</p>
+{{ stats([("Fetched", s.total_fetched, ""), ("New matches", matched_new, "good" if matched_new else ""), ("Updated matches", matched_updated, "good" if matched_updated else ""), ("Failed", s.alerts_failed, "bad" if s.alerts_failed else "")]) }}
+<p style="margin:12px 0 0;font-size:12px;color:#71717a;">{{ s.total_new_stored }} new CVEs stored &middot; {{ s.existing }} existing updated</p>
+{% if cves %}<h2 style="margin:24px 0 8px;font-size:14px;">Matched CVEs{% if matched_new > cves|length %} (first {{ cves|length }} of {{ matched_new }}){% endif %}</h2>{{ cve_table(cves, show_rule=true) }}{% endif %}
+{% if updated %}<h2 style="margin:24px 0 8px;font-size:14px;">Updated CVEs{% if matched_updated > updated|length %} (first {{ updated|length }} of {{ matched_updated }}){% endif %}</h2>{{ cve_table(updated, show_rule=true, show_changes=true) }}{% endif %}
+{% endblock %}

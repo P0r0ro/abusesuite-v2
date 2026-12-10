@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Blocks a push when any check fails. Skip once (emergencies only): git push --no-verify
+echo "Running checks before push (scripts/check.sh)…"
+exec "$(git rev-parse --show-toplevel)/scripts/check.sh"

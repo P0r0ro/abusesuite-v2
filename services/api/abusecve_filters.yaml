@@ -1,0 +1,57 @@
+# ═══════════════════════════════════════════════════════════════════════════════
+# AbuseSuite example rules
+#
+# Copied to the rules volume on first start only. Replace these examples with
+# rules for the products you run (Rules page, or `make import-rules FILE=...`).
+#
+# PQL Syntax Reference:
+#   field:value          contains match (case-insensitive)
+#   field:"multi word"   contains match with spaces
+#   field:=value         exact match
+#   field:~"pattern"     regex match (quote patterns containing parentheses)
+#   field:!value         not-contains
+#   field:>=N >N <N <=N  numeric comparisons
+#   field:blank          field is null or empty
+#   field:not_blank      field has a value
+#   field:A,B,C          comma-separated OR of exact values
+#   kev:true             boolean
+#   AND OR NOT ( )       boolean logic with grouping
+#
+# Field Aliases:
+#   cvss → cvss_score    sev → severity    desc → description
+#   kev  → kev_flag      id  → cve_id      pub → published_date
+#
+# Available Fields:
+#   cve_id, vendor, product, description, severity, cvss_score, cvss_vector,
+#   source, sources, published_date, modified_date, kev_flag, cpe_names,
+#   references, weaknesses, affected_products
+# ═══════════════════════════════════════════════════════════════════════════════
+
+rules:
+
+  # ── 1001 ─ Actively exploited and critical ─────────────────────────────────
+  - id: 1001
+    name: "Example - Known exploited (KEV) with CVSS 9 or higher"
+    enabled: true
+    alert_on_modified: true
+    description: "Any CVE in the CISA KEV catalog with a critical CVSS score."
+    pql: >-
+      kev:true AND cvss:>=9
+
+  # ── 1002 ─ A web server stack ───────────────────────────────────────────────
+  - id: 1002
+    name: "Example - Apache HTTP Server / Tomcat"
+    enabled: false
+    alert_on_modified: false
+    description: "Example of a vendor/product rule. Enable or adapt it to your own stack."
+    pql: >-
+      vendor:=apache AND product:"http_server",tomcat AND cvss:>=7
+
+  # ── 1003 ─ A shared library ─────────────────────────────────────────────────
+  - id: 1003
+    name: "Example - OpenSSL"
+    enabled: false
+    alert_on_modified: false
+    description: "Example of a rule on a library used by many products."
+    pql: >-
+      (vendor:openssl OR cpe_names:~":openssl:openssl:") AND sev:HIGH,CRITICAL

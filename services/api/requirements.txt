@@ -1,0 +1,51 @@
+# Web Framework
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+python-multipart==0.0.20
+
+# Database
+sqlalchemy[asyncio]==2.0.36
+asyncpg==0.30.0
+alembic==1.14.1
+psycopg2-binary==2.9.10
+
+# Celery
+celery[redis]==5.4.0
+redis==5.2.1
+# Pin kombu: celery 5.4.0 allows any kombu <6, and newer kombu releases need
+# redis-py >= 6.1 and `packaging`, so an unpinned rebuild crashes the worker.
+# 5.4.2 is compatible with celery 5.4.0 and redis 5.2.1.
+kombu==5.4.2
+packaging==24.2
+
+# HTTP
+httpx==0.28.1
+aiohttp==3.11.11
+
+# Email
+aiosmtplib==3.0.2
+jinja2==3.1.5
+
+# Config
+pydantic==2.10.4
+pydantic-settings==2.7.1
+python-dotenv==1.0.1
+
+# Utils
+python-dateutil==2.9.0
+markdown==3.7
+# bcrypt is pinned below 4.0 because passlib 1.7.4 (last release) can't
+# talk to bcrypt 4.x — passlib's own self-test (detect_wrap_bug) uses a
+# hardcoded 255-byte string and bcrypt 4.x refuses inputs >72 bytes,
+# which crashes passlib during init. 3.2.2 is the last 3.x release.
+passlib==1.7.4
+bcrypt==3.2.2
+
+# Excel export
+openpyxl==3.1.5
+
+# YAML support
+pyyaml==6.0.2
+ruamel.yaml==0.18.6
+cryptography==44.0.0
+regex==2024.11.6

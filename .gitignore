@@ -1,0 +1,14 @@
+.env
+.env.*
+!.env.example
+node_modules/
+dist/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+infra/nginx/certs/
+backups/
+*.log
+*.tsbuildinfo
+CLAUDE.local.md

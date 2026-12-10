@@ -1,0 +1,117 @@
+{
+ "CVE-2024-4577": {
+  "cveID": "CVE-2024-4577",
+  "vendorProject": "PHP Group",
+  "product": "PHP",
+  "vulnerabilityName": "PHP-CGI OS Command Injection Vulnerability",
+  "dateAdded": "2024-06-12",
+  "shortDescription": "PHP, specifically Windows-based PHP used in CGI mode, contains an OS command injection vulnerability that allows for arbitrary code execution. This vulnerability is a patch bypass for CVE-2012-1823.",
+  "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+  "dueDate": "2024-07-03",
+  "knownRansomwareCampaignUse": "Known",
+  "forensicTriage": "No",
+  "notes": "This vulnerability affects a common open-source component, third-party library, or a protocol used by different products. Please check with specific vendors for information on patching status. For more information, please see:  https://www.php.net/ChangeLog-8.php#;   https://nvd.nist.gov/vuln/detail/CVE-2024-4577",
+  "cwes": [
+   "CWE-78"
+  ]
+ },
+ "CVE-2024-3400": {
+  "cveID": "CVE-2024-3400",
+  "vendorProject": "Palo Alto Networks",
+  "product": "PAN-OS",
+  "vulnerabilityName": "Palo Alto Networks PAN-OS Command Injection Vulnerability",
+  "dateAdded": "2024-04-12",
+  "shortDescription": "Palo Alto Networks PAN-OS GlobalProtect feature contains a command injection vulnerability that allows an unauthenticated attacker to execute commands with root privileges on the firewall.",
+  "requiredAction": "Apply mitigations per vendor instructions as they become available. Otherwise, users with vulnerable versions of affected devices should enable Threat Prevention IDs available from the vendor. See the vendor bulletin for more details and a patch release schedule.",
+  "dueDate": "2024-04-19",
+  "knownRansomwareCampaignUse": "Known",
+  "forensicTriage": "No",
+  "notes": "https://security.paloaltonetworks.com/CVE-2024-3400 ;   https://nvd.nist.gov/vuln/detail/CVE-2024-3400",
+  "cwes": [
+   "CWE-20",
+   "CWE-77"
+  ]
+ },
+ "CVE-2024-21762": {
+  "cveID": "CVE-2024-21762",
+  "vendorProject": "Fortinet",
+  "product": "FortiOS",
+  "vulnerabilityName": "Fortinet FortiOS Out-of-Bound Write Vulnerability",
+  "dateAdded": "2024-02-09",
+  "shortDescription": "Fortinet FortiOS contains an out-of-bound write vulnerability that allows a remote unauthenticated attacker to execute code or commands via specially crafted HTTP requests.",
+  "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+  "dueDate": "2024-02-16",
+  "knownRansomwareCampaignUse": "Known",
+  "forensicTriage": "No",
+  "notes": "https://fortiguard.fortinet.com/psirt/FG-IR-24-015 ;   https://nvd.nist.gov/vuln/detail/CVE-2024-21762",
+  "cwes": [
+   "CWE-787"
+  ]
+ },
+ "CVE-2023-46604": {
+  "cveID": "CVE-2023-46604",
+  "vendorProject": "Apache",
+  "product": "ActiveMQ",
+  "vulnerabilityName": "Apache ActiveMQ Deserialization of Untrusted Data Vulnerability",
+  "dateAdded": "2023-11-02",
+  "shortDescription": "Apache ActiveMQ contains a deserialization of untrusted data vulnerability that may allow a remote attacker with network access to a broker to run shell commands by manipulating serialized class types in the OpenWire protocol to cause the broker to instantiate any class on the classpath.",
+  "requiredAction": "Apply mitigations per vendor instructions or discontinue use of the product if mitigations are unavailable.",
+  "dueDate": "2023-11-23",
+  "knownRansomwareCampaignUse": "Known",
+  "forensicTriage": "No",
+  "notes": "https://activemq.apache.org/security-advisories.data/CVE-2023-46604-announcement.txt; https://nvd.nist.gov/vuln/detail/CVE-2023-46604",
+  "cwes": [
+   "CWE-502"
+  ]
+ },
+ "CVE-2023-20198": {
+  "cveID": "CVE-2023-20198",
+  "vendorProject": "Cisco",
+  "product": "IOS XE Web UI",
+  "vulnerabilityName": "Cisco IOS XE Web UI Privilege Escalation Vulnerability",
+  "dateAdded": "2023-10-16",
+  "shortDescription": "Cisco IOS XE Web UI contains a privilege escalation vulnerability in the web user interface that could allow a remote, unauthenticated attacker to create an account with privilege level 15 access. The attacker can then use that account to gain control of the affected device.",
+  "requiredAction": "Verify that instances of Cisco IOS XE Web UI are in compliance with BOD 23-02 and apply mitigations per vendor instructions. For affected products (Cisco IOS XE Web UI exposed to the internet or to untrusted networks), follow vendor instructions to determine if a system may have been compromised and immediately report positive findings to CISA.",
+  "dueDate": "2023-10-20",
+  "knownRansomwareCampaignUse": "Unknown",
+  "forensicTriage": "No",
+  "notes": "https://www.cisco.com/c/en/us/support/docs/ios-nx-os-software/ios-xe-dublin-17121/221128-software-fix-availability-for-cisco-ios.html;  https://nvd.nist.gov/vuln/detail/CVE-2023-20198",
+  "cwes": [
+   "CWE-420"
+  ]
+ },
+ "CVE-2023-1389": {
+  "cveID": "CVE-2023-1389",
+  "vendorProject": "TP-Link",
+  "product": "Archer AX21",
+  "vulnerabilityName": "TP-Link Archer AX-21 Command Injection Vulnerability",
+  "dateAdded": "2023-05-01",
+  "shortDescription": "TP-Link Archer AX-21 contains a command injection vulnerability that allows for remote code execution.",
+  "requiredAction": "Apply updates per vendor instructions.",
+  "dueDate": "2023-05-22",
+  "knownRansomwareCampaignUse": "Unknown",
+  "forensicTriage": "No",
+  "notes": "https://www.tp-link.com/us/support/download/archer-ax21/v3/#Firmware;  https://nvd.nist.gov/vuln/detail/CVE-2023-1389",
+  "cwes": [
+   "CWE-77"
+  ]
+ },
+ "CVE-2021-44228": {
+  "cveID": "CVE-2021-44228",
+  "vendorProject": "Apache",
+  "product": "Log4j2",
+  "vulnerabilityName": "Apache Log4j2 Remote Code Execution Vulnerability",
+  "dateAdded": "2021-12-10",
+  "shortDescription": "Apache Log4j2 contains a vulnerability where JNDI features do not protect against attacker-controlled JNDI-related endpoints, allowing for remote code execution.",
+  "requiredAction": "For all affected software assets for which updates exist, the only acceptable remediation actions are: 1) Apply updates; OR 2) remove affected assets from agency networks. Temporary mitigations using one of the measures provided at https://www.cisa.gov/uscert/ed-22-02-apache-log4j-recommended-mitigation-measures are only acceptable until updates are available.",
+  "dueDate": "2021-12-24",
+  "knownRansomwareCampaignUse": "Known",
+  "forensicTriage": "No",
+  "notes": "https://nvd.nist.gov/vuln/detail/CVE-2021-44228",
+  "cwes": [
+   "CWE-20",
+   "CWE-400",
+   "CWE-502"
+  ]
+ }
+}
